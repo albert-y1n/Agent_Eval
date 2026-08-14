@@ -1,0 +1,30 @@
+schema_version: 1
+run:
+  id: smoke-workspace-bench-deepseek-v4-flash-max
+  mode: smoke
+  tags: [smoke, official-claude-code, official-rubric-judge]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: claude_code
+  implementation: workspace_native_claudecode
+  timeout_seconds: 3600
+  bare: true
+benchmark:
+  adapter: workspace_bench
+  source:
+    kind: git
+    url: https://github.com/OpenDataBox/Workspace-Bench.git
+    revision: 0634a1d15b608932a473cd5b81458d909cf916b3
+    sparse_paths: [evaluation, deepagents]
+  split: lite
+  task_ids: ["15"]
+  settings:
+    language: en
+    task_isolation: container
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 1
+  retries: 1
+  resume: true

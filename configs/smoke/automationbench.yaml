@@ -1,0 +1,31 @@
+schema_version: 1
+run:
+  id: smoke-automationbench-locked-deepseek-v4-flash-max
+  mode: smoke
+  tags: [smoke, public, official-native-harness, locked-source]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: verifiers
+  implementation: automationbench_verifiers_native
+  max_turns: 50
+  timeout_seconds: 7200
+benchmark:
+  adapter: automationbench
+  source:
+    kind: git
+    url: https://github.com/zapier/AutomationBench.git
+    revision: 4a8e1061254004d9dac807054eed33fad7d1ff14
+  split: public
+  limit: 1
+  settings:
+    domains: [sales, marketing, operations, support, finance, hr]
+    toolset: api
+    max_steps: 50
+    uv_index: https://pypi.tuna.tsinghua.edu.cn/simple
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 1
+  retries: 2
+  resume: true

@@ -1,0 +1,16 @@
+.venv/
+.cache/
+/runs/
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+dist/
+build/
+vendor/gdpval/data
+vendor/gdpval/runs
+*.pyc
+__pycache__/
+.pytest_cache/
+.ruff_cache/

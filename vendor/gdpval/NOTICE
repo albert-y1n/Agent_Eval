@@ -1,0 +1,15 @@
+This project reproduces OpenAI's public GDPval benchmark.
+
+Dataset and benchmark:
+  OpenAI, "GDPval: Evaluating AI Model Performance on Real-World
+  Economically Valuable Tasks," arXiv:2510.04374, 2025.
+  Dataset: https://huggingface.co/datasets/openai/gdpval
+
+The dataset revision, default prompt suffix, elicitation prompt, Docker package
+surface, and submission layout were derived from the public GDPval paper and the
+MIT-licensed Inspect Evals GDPval adapter:
+  https://github.com/UKGovernmentBEIS/inspect_evals/tree/main/src/inspect_evals/gdpval
+
+Inspect Evals copyright 2024 UK AI Security Institute, MIT License.
+This repository does not include GDPval data files; they are downloaded from the
+source dataset and retain their upstream terms and disclosures.

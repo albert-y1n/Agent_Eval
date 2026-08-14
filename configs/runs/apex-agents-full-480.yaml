@@ -1,0 +1,35 @@
+schema_version: 1
+run:
+  id: apex-agents-full-480-deepseek-v4-flash-max
+  mode: full
+  tags: [full, claude-code-mcp-only, official-environment, official-grader]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: claude_code
+  implementation: agent_eval_apex_claude_mcp
+  version: 2.1.187
+  max_turns: 100
+  timeout_seconds: 7200
+  bare: true
+benchmark:
+  adapter: apex_agents
+  source:
+    kind: git
+    url: https://github.com/Mercor-Intelligence/archipelago.git
+    revision: 0cb5c476c219a9df637e0bd37fb86b2361f4ab89
+  split: public
+  settings:
+    dataset_revision: 92c86856cf1b11f9833a8a076b3a45a63afa3929
+    hf_endpoint: https://hf-mirror.com
+    environment_image: agent-eval-archipelago-environment:0cb5c476
+    task_cpus: 2
+    task_memory: 8g
+    retain_snapshots_after_grading: false
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 4
+  retries: 2
+  resume: true
+  export_sft: false

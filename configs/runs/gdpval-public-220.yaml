@@ -1,0 +1,41 @@
+schema_version: 1
+run:
+  id: gdpval-public-220x3x3-deepseek-v4-flash-max
+  mode: full
+  tags: [full, public-220, claude-code, public-rubric-human-gold-proxy]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: claude_code
+  implementation: agent_eval_gdpval_claude_code
+  version: 2.1.187
+  max_turns: 300
+  timeout_seconds: 21600
+  bare: true
+benchmark:
+  adapter: gdpval
+  source:
+    kind: local_copy
+    local_path: ../../vendor/gdpval
+    revision: gdpval-public-rubric-v2-local-20260811
+  split: public_gold
+  settings:
+    dataset_cache: .cache/gdpval-data
+    docker_image: agent-eval-gdpval-claude:2.1.187
+    profile: paper_main
+    enable_web_search: true
+    enable_container_network: true
+    replicates: 3
+    judge_repeats: 3
+    judge_max_turns: 60
+    judge_timeout_seconds: 3600
+    bootstrap_samples: 10000
+    cpus: 4
+    memory: 16g
+    pids_limit: 1024
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 3
+  retries: 8
+  resume: true

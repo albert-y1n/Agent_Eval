@@ -1,0 +1,8 @@
+provider: deepseek
+name: deepseek-v4-flash
+api_key_env: DEEPSEEK_API_KEY
+openai_base_url: https://api.deepseek.com
+anthropic_base_url: https://api.deepseek.com/anthropic
+reasoning_effort: max
+max_output_tokens: 65536
+request_timeout_seconds: 3600

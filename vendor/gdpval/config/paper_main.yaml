@@ -1,0 +1,56 @@
+# GDPval paper-structure-aligned DeepSeek profile.
+# `reasoning_effort: max` is the requested DeepSeek setting, not an OpenAI
+# headline-run setting reported by the GDPval paper.
+dataset:
+  repo_id: openai/gdpval
+  generation_revision: a3848a2a812d5d4d0f08003fac3c8eac40805962
+  grading_revision: 11e7900cdcac61bc4daf59e65feb238acda98fbf
+  split: train
+
+model:
+  provider: deepseek
+  base_url: https://api.deepseek.com
+  model: deepseek-v4-flash
+  api_key_env: DEEPSEEK_API_KEY
+  reasoning_effort: max
+  temperature: 1.0
+  top_p: 0.95
+  max_output_tokens: 65536
+  request_timeout_seconds: 3600
+  max_retries: 8
+
+agent:
+  profile: paper_main
+  # The public adapter does not impose a small tool-turn budget. Complex tax/accounting
+  # tasks can legitimately require more than 100 tool calls, so this is only a safety cap.
+  max_turns: 300
+  task_timeout_seconds: 21600
+  shell_timeout_seconds: 180
+  max_tool_output_chars: 120000
+  enable_web_search: true
+  enable_container_network: true
+  replicates: 3
+  concurrency: 1
+
+sandbox:
+  image: gdpval-deepseek:paper-v1
+  dockerfile: docker/Dockerfile
+  cpus: 4
+  memory: 16g
+  pids_limit: 1024
+
+grading:
+  enabled: true
+  repeats: 3
+  reasoning_effort: max
+  enable_web_search: false
+  max_turns: 60
+  task_timeout_seconds: 3600
+  bootstrap_samples: 10000
+  seed: 20250925
+
+output:
+  root: runs
+  save_raw_requests: true
+  save_raw_responses: true
+  save_full_tool_output: true

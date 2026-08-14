@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-eval"
+version = "0.1.0"
+description = "A thin, fidelity-first control plane for heterogeneous agent benchmarks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "httpx>=0.28,<1",
+  "huggingface-hub>=0.35,<1",
+  "pydantic>=2.10,<3",
+  "pyyaml>=6.0.2,<7",
+  "remotezip>=0.12,<1",
+]
+
+[dependency-groups]
+dev = [
+  "pytest>=8.3,<9",
+  "ruff>=0.11,<1",
+]
+
+[project.scripts]
+agent-eval = "agent_eval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_eval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [".cache", "runs"]

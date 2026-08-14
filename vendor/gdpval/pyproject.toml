@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gdpval-deepseek"
+version = "0.1.0"
+description = "Reproducible GDPval runner for DeepSeek V4 Flash with complete trajectory capture"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "MIT" }
+dependencies = [
+  "httpx>=0.28,<1",
+  "huggingface-hub>=1.0,<2",
+  "pyarrow>=19,<24",
+  "PyYAML>=6,<7",
+]
+
+[project.scripts]
+gdpval = "gdpval.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gdpval"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

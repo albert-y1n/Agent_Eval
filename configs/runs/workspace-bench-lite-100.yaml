@@ -1,0 +1,34 @@
+schema_version: 1
+run:
+  id: workspace-bench-lite-100-deepseek-v4-flash-max
+  mode: full
+  tags: [full, lite-100, official-claude-code, official-rubric-judge]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: claude_code
+  implementation: workspace_native_claudecode
+  version: 2.1.187
+  timeout_seconds: 3600
+  bare: true
+benchmark:
+  adapter: workspace_bench
+  source:
+    kind: git
+    url: https://github.com/OpenDataBox/Workspace-Bench.git
+    revision: 0634a1d15b608932a473cd5b81458d909cf916b3
+    sparse_paths: [evaluation, deepagents]
+  split: lite
+  settings:
+    language: en
+    task_isolation: container
+    task_cpus: 2
+    task_memory_mb: 8192
+    task_pids: 512
+    task_storage_mb: 20480
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 4
+  retries: 1
+  resume: true

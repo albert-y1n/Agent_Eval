@@ -1,0 +1,32 @@
+schema_version: 1
+run:
+  id: smoke-workbuddy-code-deepseek-v4-flash-max
+  mode: smoke
+  tags: [smoke, official-claude-code, official-native-verifier]
+model:
+  preset: ../models/deepseek-v4-flash.yaml
+harness:
+  family: claude_code
+  implementation: workbuddy_native_claude_code
+  version: 2.1.187
+  max_turns: 256
+  timeout_seconds: 10800
+  bare: true
+benchmark:
+  adapter: workbuddy
+  source:
+    kind: git
+    url: https://github.com/Tencent/workbuddy-bench.git
+    revision: b516950be5b56eb3be406c2f76ee1c5111dcb57f
+  split: public
+  limit: 1
+  settings:
+    subset: code
+    n_attempts: 1
+    environment_build_timeout_multiplier: 6
+execution:
+  output_root: runs
+  cache_root: .cache
+  concurrency: 1
+  retries: 1
+  resume: true
